@@ -48,6 +48,8 @@ class BookController extends Controller
         $validated = $request->validate([
             'judul' => 'required',
             'penulis' => 'required',
+            'genre' => 'required',
+            'penerbit' => 'nullable',
             'deskripsi' => 'nullable',
             'stok' => 'required|integer',
             'cover' => 'nullable|image|mimes:jpg,jpeg,png|max:2048'
@@ -81,6 +83,8 @@ class BookController extends Controller
         $validated = $request->validate([
             'judul' => 'required',
             'penulis' => 'required',
+            'genre' => 'required',
+            'penerbit' => 'nullable',
             'deskripsi' => 'nullable',
             'stok' => 'required|integer',
             'cover' => 'nullable|image|mimes:jpg,jpeg,png|max:2048'

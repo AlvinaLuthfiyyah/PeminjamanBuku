@@ -103,16 +103,37 @@
                     @endif
                     </td>
 
-                        {{-- DENDA --}}
                         <td>
-                            @if($item->denda > 0)
-                                <span class="text-danger fw-bold">
-                                    Rp {{ number_format($item->denda) }}
-                                </span>
-                            @else
-                                <span class="text-success">Gratis</span>
-                            @endif
-                        </td>
+@php
+    $today = \Carbon\Carbon::now();
+
+    $due = $item->tanggal_kembali 
+        ? \Carbon\Carbon::parse($item->tanggal_kembali)
+        : null;
+
+    $end = $item->tanggal_pengembalian 
+        ? \Carbon\Carbon::parse($item->tanggal_pengembalian)
+        : $today;
+
+    $telat = ($due) ? $due->diffInDays($end, false) : 0;
+
+    $telat = $telat > 0 ? $telat : 0;
+
+    $denda = $telat * 1000;
+@endphp
+
+@if($denda > 0)
+    <span class="text-danger fw-bold">
+        Rp {{ number_format($denda) }}
+    </span>
+@else
+    <span class="text-success">
+        Gratis
+    </span>
+@endif
+</td>
+
+                        
 
                         {{-- AKSI --}}
                         <td>

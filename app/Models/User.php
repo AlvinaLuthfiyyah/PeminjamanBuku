@@ -22,6 +22,7 @@ class User extends Authenticatable
         'no_hp',
         'alamat',
         'nomor_anggota',
+        'status',
     ];
 
     /**

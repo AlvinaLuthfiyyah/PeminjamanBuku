@@ -55,16 +55,35 @@
                     <td>{{ $user->alamat }}</td>
                     <td>
 
-                        <a href="{{ route('anggota.edit', $user->id) }}" 
-                            class="btn btn-warning btn-sm">
-                                Edit
-                        </a>
-                        <form action="{{ route('anggota.destroy', $user->id) }}" method="POST">
-                            @csrf
-                            @method('DELETE')
-                            <button class="btn btn-danger btn-sm">Hapus</button>
-                        </form>
-                    </td>
+                    <td>
+        <div class="d-flex align-items-center gap-2">
+        <!-- APPROVE (hanya jika pending) -->
+        @if($user->status != 'approved')
+        <form action="{{ route('anggota.approve', $user->id) }}" method="POST">
+            @csrf
+            <button class="btn btn-success btn-sm">Approve</button>
+        </form>
+        @endif
+
+        <!-- EDIT -->
+        <a href="{{ route('anggota.edit', $user->id) }}" 
+           class="btn btn-warning btn-sm">
+            Edit
+        </a>
+
+        <!-- DELETE -->
+        <form action="{{ route('anggota.destroy', $user->id) }}" 
+              method="POST">
+            @csrf
+            @method('DELETE')
+            <button class="btn btn-danger btn-sm"
+                onclick="return confirm('Yakin mau hapus anggota ini?')">
+                Hapus
+            </button>
+        </form>
+        </div>
+    </td>
+
                 </tr>
                 @empty
                 <tr>

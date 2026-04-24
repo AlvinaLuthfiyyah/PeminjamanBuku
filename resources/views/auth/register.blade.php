@@ -300,7 +300,7 @@
             <div class="mb-3">
                 <label class="form-label">
                     <i class="bi bi-lock me-1" style="color:#2563eb;"></i>
-                    Alamat
+                Alamat
                 </label>
                 <textarea name="alamat"
                        class="form-control"
@@ -320,6 +320,18 @@
             Sudah punya akun?
             <a href="{{ route('login') }}">Masuk di sini</a>
         </div>
+
+        <div style="
+    background:#eff6ff;
+    color:#1e3a8a;
+    padding:12px;
+    border-radius:10px;
+    font-size:13px;
+    margin-top:16px;
+">
+    ℹ️ Setelah daftar, akun kamu harus disetujui admin terlebih dahulu.
+</div>
+
 
     </div>
 </div>

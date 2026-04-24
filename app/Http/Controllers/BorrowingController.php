@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Borrowing;
 use App\Models\Book;
-use App\Models\User; // ✅ HARUS DI SINI
+use App\Models\User; //
 use Carbon\Carbon;
 
 class BorrowingController extends Controller
@@ -41,7 +41,7 @@ class BorrowingController extends Controller
             'user_id' => auth()->id(),
             'book_id' => $book->id,
             'tanggal_pinjam' => $tanggal_pinjam,
-            'tanggal_kembali' => $tanggal_kembali,
+            'tanggal_pengembalian' => $tanggal_kembali,
             'durasi' => $durasi,
             'status' => 'menunggu'
         ]);
@@ -50,29 +50,35 @@ class BorrowingController extends Controller
     }
 
     public function return($id)
-    {
-        $borrowing = Borrowing::findOrFail($id);
+{
+    $borrowing = Borrowing::findOrFail($id);
 
-        if ($borrowing->status === 'dikembalikan') {
-            return back()->with('error', 'Sudah dikembalikan');
-        }
-
-        $hari = now()->diffInDays($borrowing->tanggal_pinjam);
-
-        $denda = 0;
-        if ($hari > 3) {
-            $denda = ($hari - 3) * 1000;
-        }
-
-        $borrowing->update([
-            'status' => 'dikembalikan',
-            'tanggal_kembali' => now(),
-            'denda' => $denda
-        ]);
-
-        $borrowing->book->increment('stok');
-
-        return back()->with('success', 'Buku berhasil dikembalikan');
+    if ($borrowing->status === 'dikembalikan') {
+        return back()->with('error', 'Sudah dikembalikan');
     }
+
+    // 🔥 ambil deadline (tanggal_pengembalian)
+    $deadline = Carbon::parse($borrowing->tanggal_pengembalian);
+
+    // 🔥 hitung keterlambatan
+    $hariTerlambat = $deadline->diffInDays(now(), false);
+
+    $denda = 0;
+
+    if ($hariTerlambat > 0) {
+        $denda = $hariTerlambat * 1000;
+    }
+
+    $borrowing->update([
+        'status' => 'dikembalikan',
+        'tanggal_kembali' => now(), // tanggal real balik
+        'denda' => $denda
+    ]);
+
+    // 🔥 balikin stok
+    $borrowing->book->increment('stok');
+
+    return back()->with('success', 'Buku berhasil dikembalikan');
+}
 
 }

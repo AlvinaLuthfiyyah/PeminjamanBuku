@@ -220,6 +220,18 @@
     {{-- MAIN FORM --}}
     <div class="auth-main">
 
+    @if(session('success'))
+    <div class="alert alert-success">
+        {{ session('success') }}
+    </div>
+@endif
+
+@if(session('error'))
+    <div class="alert alert-danger">
+        {{ session('error') }}
+    </div>
+@endif
+
         <div class="auth-title">Selamat Datang <i class="bi bi-person-check ms-1" style="color: #2563eb;"></i></div>
         <div class="auth-subtitle">Masuk ke akunmu untuk melanjutkan</div>
 

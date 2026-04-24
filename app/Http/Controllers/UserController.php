@@ -59,4 +59,15 @@ class UserController extends Controller
 
         return back()->with('success', 'Anggota berhasil dihapus');
     }
+
+    public function approve($id)
+{
+    $user = User::findOrFail($id);
+
+    $user->update([
+        'status' => 'approved'
+    ]);
+
+    return back()->with('success', 'User berhasil di-approve');
+}
 }

@@ -43,12 +43,15 @@ class RegisteredUserController extends Controller
             'role' => 'anggota', // ✅ DI SINI TEMPATNYA
             'no_hp' => $request->no_hp,
             'alamat' => $request->alamat,
+            'status' => 'pending',
         ]);
 
         event(new Registered($user));
 
-        Auth::login($user);
 
-        return redirect()->route('dashboard');
+        return redirect('/login')->with(
+    'success',
+    'Registrasi berhasil! Tunggu approval admin.'
+);
     }
 }

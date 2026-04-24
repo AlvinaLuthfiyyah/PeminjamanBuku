@@ -536,6 +536,13 @@
     <i class="ph-duotone ph-users"></i>
     Kelola Anggota
 </a>
+
+<a href="{{ route('admin.laporan') }}"
+   class="nav-link-item {{ request()->routeIs('admin.laporan') ? 'active' : '' }}">
+    <i class="ph-duotone ph-chart-bar"></i>
+    Report
+</a>
+
         @endif
 
         @if(auth()->user()->role === 'anggota')

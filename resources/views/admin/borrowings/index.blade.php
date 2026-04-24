@@ -133,10 +133,34 @@
 
                         {{-- DENDA --}}
                         <td>
-                            <span style="color:{{ $item->denda > 0 ? 'red' : 'green' }}">
-                                Rp {{ number_format($item->denda) }}
-                            </span>
-                        </td>
+@php
+    $today = \Carbon\Carbon::now();
+
+    $due = $item->tanggal_kembali 
+        ? \Carbon\Carbon::parse($item->tanggal_kembali)
+        : null;
+
+    $end = $item->tanggal_pengembalian 
+        ? \Carbon\Carbon::parse($item->tanggal_pengembalian)
+        : $today;
+
+    $telat = ($due) ? $due->diffInDays($end, false) : 0;
+
+    $telat = $telat > 0 ? $telat : 0;
+
+    $denda = $telat * 1000;
+@endphp
+
+@if($denda > 0)
+    <span style="color:red; font-weight:bold;">
+        Rp {{ number_format($denda) }}
+    </span>
+@else
+    <span style="color:green;">
+        Gratis
+    </span>
+@endif
+</td>
 
                         {{-- AKSI --}}
                         <td>
